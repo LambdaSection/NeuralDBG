@@ -12,6 +12,8 @@ tensor_cache .pt files evicted by disk_cache.cleanup on context exit
 (see bundle script — patched to relative paths or NOT-CHECKED).
 
 Run:  python examples/repro_panos_case2a.py  (from repo root)
+Also writes per-step metrics (step, loss, eval_loss, lr, grad_norm) to
+examples/panos_bundle/metrics/ — see metrics/README.md.
 """
 
 import json
@@ -20,6 +22,8 @@ import torch
 import torch.nn as nn
 
 from neuraldbg import NeuralDbg
+
+from _panos_metrics import MetricsRecorder, global_grad_norm
 
 torch.manual_seed(11)
 
@@ -30,6 +34,7 @@ crit = nn.MSELoss()
 
 TRUE_W = torch.randn(8, 1)
 nan_step = None
+metrics = MetricsRecorder("panos_case2a")
 with NeuralDbg(model) as dbg:
     for step in range(200):
         dbg.step = step
@@ -39,14 +44,19 @@ with NeuralDbg(model) as dbg:
         if not torch.isfinite(loss):
             nan_step = step
             dbg.record_loss(float("nan"))
+            metrics.add(step, float("nan"), float(opt.param_groups[0]["lr"]), None, None)
             break
         loss.backward()
+        grad_norm = global_grad_norm(model)
+        lr = float(opt.param_groups[0]["lr"])
         dbg.record_loss(loss.item())
         opt.step()
+        metrics.add(step, loss.item(), lr, grad_norm, None)
     from _panos_bundle_helper import preserve_cache
 
     _cache_map = preserve_cache(dbg)
 
+metrics_jsonl, metrics_csv = metrics.write()
 print(f"first NaN loss at step: {nan_step}")
 
 print("\nNeuralDBG hypotheses:")
@@ -75,5 +85,6 @@ _n_p, _n_m = _patch2a(
 )
 print(f"bundle: {_n_p} tensor refs bundled, {_n_m} NOT-CHECKED")
 print("\nEvents -> outputs/panos_case2a_events.json")
+print(f"Metrics -> {metrics_jsonl} (+ CSV)")
 print(json.dumps({"nan_step": nan_step, "cause": "gradient overflow (LR=5.0)",
                   "data": "clean", "n_hypotheses": len(hyps)}, indent=1))

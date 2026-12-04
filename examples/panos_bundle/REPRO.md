@@ -1,7 +1,7 @@
 # REPRO — Panos / TrainProof bundle (corrected)
 
 Branch: `fix/panos-repro-bundle` · repo SHA `adb59401a6f201441fe3d2a87ae226ccc47fb58c`
-Date: 2026-10-11 · OS: Windows (win32), CPU-only run
+Date: 2026-10-11 (bundle) · metrics addendum: 2026-12-04 · OS: Windows (win32), CPU-only run
 
 This bundle answers the 2026-10-10 review (loss 6.516 @1205 vs 0.021 @1203;
 missing tensor-cache artifacts; unpinned deps; weight-only vs bias zeroing).
@@ -49,8 +49,9 @@ Each script needs only `torch + neuraldbg` (plus stdlib + helper
 Each run writes `outputs/panos_caseN_events.json`, patches it in place
 (relative tensor paths, `repro` block), mirrors it to
 `examples/panos_bundle/panos_caseN_events.json`, copies every `.pt` into
-`examples/panos_bundle/tensor_cache/`, and leaves its stdout in
-`examples/panos_bundle/caseN_stdout.txt`.
+`examples/panos_bundle/tensor_cache/`, leaves its stdout in
+`examples/panos_bundle/caseN_stdout.txt`, and writes per-step metrics to
+`examples/panos_bundle/metrics/panos_caseN_metrics.jsonl` + `.csv` (§7).
 
 Expected stdout tails (this machine):
 
@@ -69,6 +70,7 @@ examples/repro_panos_case2a.py     # fault: LR=5.0 clean data, seed 11
 examples/repro_panos_case2b.py     # fault: NaN in inputs @25, LR=0.01, seed 11
 examples/repro_panos_case3.py      # fault: model[2].weight.zero_() @20 (bias intact), seed 3
 examples/_panos_bundle_helper.py   # preserve_cache + patch_package (see §5)
+examples/_panos_metrics.py         # per-step metrics recorder (see §7)
 examples/panos_bundle/
   REPRO.md                         # this file
   requirements.freeze.txt          # authoritative pip freeze
@@ -78,6 +80,9 @@ examples/panos_bundle/
   panos_case3_events.json          # + repro.loss_first/last, dead_frac=0.5625 + formula
   case1_stdout.txt / case2a_stdout.txt / case2b_stdout.txt / case3_stdout.txt
   tensor_cache/*.pt                # torch.save'd tensors; load with torch.load(path)
+  metrics/README.md                # schema + definitions
+  metrics/panos_case*_metrics.jsonl # one row per step (canonical)
+  metrics/panos_case*_metrics.csv   # same rows, CSV mirror
 ```
 
 `outputs/panos_case*_events.json` are identical patched copies (but
@@ -88,7 +93,7 @@ examples/panos_bundle/
 | # | Review point | Verdict | Corrected value / field |
 |---|---|---|---|
 | 1 | "loss recovered @1205, held-out 7.40→0.02" vs records 6.516 @1205 / 0.021 @1203 | **Half-valid**: spike + held-out stand, recovery does not | `repro.loss_1203=0.020921`, `loss_1204=9.338005` (x446.3), `loss_1205=6.516175` (**311x baseline, NOT recovered**). First back within 3x = step **1242** (5x: 1221); see `repro.recovery_note`. Held-out `7.4041→0.0162` is real but was stdout-only — now in JSON as `repro.heldout_history[25]` + `heldout_steps`. Detector `loss_spike @1204` + `stable @1205` exist but `stable` at 6.5 is a threshold artefact; top hypotheses rank step 1 / 946, NOT 1204 (ranking limitation). Fault is `x*8.0` in code; docstring `x50` fixed. |
-| 2 | "raw event + grad/activation traces, not just faults + NaN timing" | **Valid gap, now narrowed** | 2a: `grad exploding Linear_4 @2 (33.63→1.95B)` → `inf @3 (count 3)` → `diverging [8.3,2262,7.6e18,NaN]`; full `prev_norm/current_norm` in events. 2b: `nan_detected Linear_0 @25 (count 1)` fanning same-step to all downstream + `diverging […5.16,NaN]`, zero grad prodrome. All `.pt` refs now **relative + bundled** (`tensor_cache_status: bundled`), 0 NOT-CHECKED in this rerun. Still missing: per-step grad-norm series (only transition points stored) + both runs fire spurious `distribution_shift root @1` (seed-11 warmup, disclosed). |
+| 2 | "raw event + grad/activation traces, not just faults + NaN timing" | **Valid gap, now narrowed** | 2a: `grad exploding Linear_4 @2 (33.63→1.95B)` → `inf @3 (count 3)` → `diverging [8.3,2262,7.6e18,NaN]`; full `prev_norm/current_norm` in events. 2b: `nan_detected Linear_0 @25 (count 1)` fanning same-step to all downstream + `diverging […5.16,NaN]`, zero grad prodrome. All `.pt` refs now **relative + bundled** (`tensor_cache_status: bundled`), 0 NOT-CHECKED in this rerun. Per-step grad-norm series added 2026-12-04 in `metrics/` (global L2, not per-layer; §7). Activation time series still not included. Both runs still fire spurious `distribution_shift root @1` (seed-11 warmup, disclosed). |
 | 3 | "56% dead-unit calc + invariant PASS evidence; weight vs bias zeroing" | **Valid catch** | `dead_frac=0.5625` (56%) reproduces; formula in `repro.dead_frac_formula`: `(acts==0).all(dim=0).mean()` over 32 ch, 256 samples, `model[:4]`. Loss `10.7171→0.8422`. Vanishing grads exactly @20 (`ReLU_1 0.49→0.0`, `Linear_0 0.36→0.0`). **Weight-only confirmed**: `model[2].weight.zero_()`, bias intact (partial death) — docstring + `repro.env.fault` + `invariant_note` say so. "Static invariants PASS" is **UNSUPPORTED** (no TrainProof log) — claim cut to "finite loss, no crash" (`repro.invariant_note`). |
 | 4 | "tensor-cache artifacts + pinned deps + commands missing" | **Valid, root cause found** | Root cause: `TensorDiskCache.save()` returns absolute UUID paths; `NeuralDbg.__exit__` calls `disk_cache.cleanup()` which **deletes** every referenced `.pt` (verified 552/552 missing after a plain run). Fixed at script level (no library change): `preserve_cache()` copies inside the `with` block before exit; `patch_package()` rewrites to relative or marks `NOT-CHECKED` with original kept in `tensor_cache_requested_path`. Deps pinned in freeze file; commands in §2. |
 
@@ -121,6 +126,17 @@ python -c "import json;d=json.load(open('examples/panos_bundle/panos_case1_event
 python -c "import json;d=json.load(open('examples/panos_bundle/panos_case3_events.json'));print(d['repro']['loss_first'],d['repro']['loss_last'],d['repro']['dead_frac'])"
 ```
 
+Per-step metrics for the generic JSONL/CSV reader (schema in
+`metrics/README.md`):
+
+```bash
+trainproof epoch examples/panos_bundle/metrics/panos_case1_metrics.jsonl --json
+trainproof epoch examples/panos_bundle/metrics/panos_case2a_metrics.jsonl --json
+trainproof epoch examples/panos_bundle/metrics/panos_case2b_metrics.jsonl --json
+trainproof epoch examples/panos_bundle/metrics/panos_case3_metrics.jsonl --json
+# CSV produces the same reports; use the .csv paths if preferred.
+```
+
 Open questions for the agreement matrix (unchanged, now with evidence):
 
 1. Single-point x446 spike + improving held-out: TP-DIVERGE FAIL or abstain?
@@ -130,9 +146,40 @@ Open questions for the agreement matrix (unchanged, now with evidence):
    death" ID or principled abstention (deterministic PASS + diagnostician with
    layer+step provenance, no score)?
 
-## 7. Known limitations (not fixed here)
+## 7. Per-step metrics (2026-12-04)
 
-- No per-step gradient-norm / activation time series — only transition events.
+Added for the TrainProof agreement matrix: one row per training step, one
+JSONL (canonical) + one CSV (same rows) per case.
+
+| Case | Rows | Eval rows |
+|---|---:|---:|
+| `panos_case1` | 1250 | 25 (every 50 steps) |
+| `panos_case2a` | 4 | 0 |
+| `panos_case2b` | 26 | 0 |
+| `panos_case3` | 80 | 0 |
+
+Columns: `step`, `loss`, `eval_loss`, `lr`, `grad_norm`.
+
+- `grad_norm` is the **global** L2 norm over every parameter gradient, after
+  `loss.backward()` and before `optimizer.step()`. It is `null` on the NaN step
+  in 2a/2b because the repro breaks before backward.
+- `eval_loss` is `null` on non-eval rows. Only case 1 evaluates, on clean
+  held-out data every 50 steps, exactly as the original script did.
+- `loss` preserves `NaN` (JSONL `NaN`, CSV `nan`) rather than dropping it.
+- The recorder only reads gradients and the optimizer LR; it does not consume
+  RNG. The `loss` column matches `loss_history` in the event JSON row-for-row:
+  1250/4/26/80 rows, zero mismatches.
+- Case 3 caveat: the global norm does **not** collapse at step 20 (2.51 -> 5.13
+  -> 5.63) because the zeroed layer's own weight/bias still receive gradient.
+  The vanishing is in `ReLU_1`/`Linear_0` and is visible only in the per-layer
+  events. A global-norm-only linter cannot see it.
+
+Schema, key values, and the exact TrainProof commands: `metrics/README.md`.
+
+## 8. Known limitations (not fixed here)
+
+- No per-step activation time series. Per-step global gradient norm now exists
+  in `metrics/`; per-layer gradient norms are still only transition events.
 - Spurious `data distribution_shift root @step 0/1` fires on healthy warmup
   (all four cases, low confidence on case1). Not removed — disclosed.
 - Case3 fault is partial death (bias survives). A full `weight+ bias` zeroing

@@ -16,6 +16,8 @@ NeuralDBG reading: gradient vanishing ReLU_1 + Linear_0 exactly @step 20
 "under-capacity".
 
 Run:  python examples/repro_panos_case3.py  (from repo root)
+Also writes per-step metrics (step, loss, eval_loss, lr, grad_norm) to
+examples/panos_bundle/metrics/ — see metrics/README.md.
 """
 
 import json
@@ -24,6 +26,8 @@ import torch
 import torch.nn as nn
 
 from neuraldbg import NeuralDbg
+
+from _panos_metrics import MetricsRecorder, global_grad_norm
 
 torch.manual_seed(3)
 
@@ -34,6 +38,7 @@ crit = nn.MSELoss()
 
 TRUE_W = torch.randn(8, 1)
 losses = []
+metrics = MetricsRecorder("panos_case3")
 with NeuralDbg(model) as dbg:
     for step in range(80):
         dbg.step = step
@@ -44,13 +49,17 @@ with NeuralDbg(model) as dbg:
         x = torch.randn(16, 8)
         loss = crit(model(x), x @ TRUE_W)
         loss.backward()
+        grad_norm = global_grad_norm(model)
+        lr = float(opt.param_groups[0]["lr"])
         dbg.record_loss(loss.item())
         opt.step()
         losses.append(loss.item())
+        metrics.add(step, loss.item(), lr, grad_norm, None)
     from _panos_bundle_helper import preserve_cache
 
     _cache_map = preserve_cache(dbg)
 
+metrics_jsonl, metrics_csv = metrics.write()
 with torch.no_grad():
     acts = model[:4](torch.randn(256, 8))
     dead_frac = (acts == 0).all(dim=0).float().mean().item()
@@ -87,6 +96,7 @@ _n_p, _n_m = _patch3(
 )
 print(f"bundle: {_n_p} tensor refs bundled, {_n_m} NOT-CHECKED")
 print("\nEvents -> outputs/panos_case3_events.json")
+print(f"Metrics -> {metrics_jsonl} (+ CSV)")
 print(json.dumps({"loss_first": round(losses[0], 4),
                   "loss_last": round(losses[-1], 4),
                   "dead_frac": round(dead_frac, 4),

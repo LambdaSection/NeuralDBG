@@ -15,6 +15,8 @@ NO data_anomaly @1204. Top hypotheses rank step 1 / step 946, NOT the
 injected 1204 fault — ranking limitation, disclosed.
 
 Run:  python examples/repro_panos_case1.py  (from repo root)
+Also writes per-step metrics (step, loss, eval_loss, lr, grad_norm) to
+examples/panos_bundle/metrics/ — see metrics/README.md.
 """
 
 import json
@@ -23,6 +25,8 @@ import torch
 import torch.nn as nn
 
 from neuraldbg import NeuralDbg
+
+from _panos_metrics import MetricsRecorder, global_grad_norm
 
 torch.manual_seed(7)
 
@@ -34,6 +38,7 @@ crit = nn.MSELoss()
 TRUE_W = torch.randn(8, 1)
 losses, heldout = [], []
 heldout_steps = []
+metrics = MetricsRecorder("panos_case1")
 with NeuralDbg(model) as dbg:
     for step in range(1250):
         dbg.step = step
@@ -44,19 +49,25 @@ with NeuralDbg(model) as dbg:
         y = x @ TRUE_W + 0.01 * torch.randn(8, 1)
         loss = crit(model(x), y)
         loss.backward()
+        grad_norm = global_grad_norm(model)
+        lr = float(opt.param_groups[0]["lr"])
         dbg.record_loss(loss.item())
         opt.step()
         losses.append(loss.item())
+        eval_loss = None
         if step % 50 == 0:  # held-out probe: clean data, no grad
             with torch.no_grad():
                 xh = torch.randn(64, 8)
-                heldout.append(crit(model(xh), xh @ TRUE_W).item())
+                eval_loss = crit(model(xh), xh @ TRUE_W).item()
+                heldout.append(eval_loss)
                 heldout_steps.append(step)
+        metrics.add(step, loss.item(), lr, grad_norm, eval_loss)
     # Preserve tensor_cache BEFORE __exit__ cleanup deletes it (see helper).
     from _panos_bundle_helper import preserve_cache
 
     _cache_map = preserve_cache(dbg)
 
+metrics_jsonl, metrics_csv = metrics.write()
 spike = losses[1204] / max(losses[1203], 1e-12)
 print(f"loss[1203]={losses[1203]:.4f} loss[1204]={losses[1204]:.4f} "
       f"(x{spike:.0f}) loss[1205]={losses[1205]:.4f}")
@@ -101,6 +112,7 @@ _n_p, _n_m = patch_package(
 )
 print(f"bundle: {_n_p} tensor refs bundled, {_n_m} NOT-CHECKED")
 print("\nEvents -> outputs/panos_case1_events.json")
+print(f"Metrics -> {metrics_jsonl} (+ CSV)")
 print(json.dumps({"spike_factor": round(spike, 1),
                   "heldout_first": round(heldout[0], 4),
                   "heldout_last": round(heldout[-1], 4),
