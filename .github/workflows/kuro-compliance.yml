@@ -58,9 +58,9 @@ jobs:
 
       - name: R64/R2 - pas de mot workaround
         run: |
-          # Scope produit NeuralDBG (neuraldbg + scripts) : les docs historiques
-          # (blog, bug reports, CHANGELOG) citent le mot pour des bugs upstream.
-          VIOLATIONS=$(grep -rn "workaround" --include="*.py" --include="*.md" neuraldbg scripts 2>/dev/null | grep -v "PR_GATE.md\|DEV_RULES.md\|pr_gate_check\|rule_\|prompts/\|install_hooks.py" | head -10 || true)
+          # Scope produit : la doc historique (CHANGELOG, docs/, blog, bug reports),
+          # les exemples, tests et templates GitHub citent legitimement le mot.
+          VIOLATIONS=$(grep -rn "workaround" --include="*.py" --include="*.md" . --exclude-dir=.venv --exclude-dir=node_modules --exclude-dir=.git 2>/dev/null | grep -v "PR_GATE.md\|DEV_RULES.md\|pr_gate_check\|rule_\|prompts/\|install_hooks.py\|CHANGELOG.md\|^\./docs/\|^\./examples/\|^\./tests/\|^\./\.github/" | head -10 || true)
           if [ -n "$VIOLATIONS" ]; then
             echo "::error title=R64::Mot 'workaround' detecte."
             echo "$VIOLATIONS"

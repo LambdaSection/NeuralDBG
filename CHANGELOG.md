@@ -8,11 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **AirLLM observer**: non-intrusive `AirLLMObserver` for layer-streamed inference (`neuraldbg.integrations.airllm`).
 - **Ecosystem integrations**: PyTorch Lightning callback (`NeuralDBGLightningCallback`) and W&B callback (`NeuralDBGCallback`) with full docs + tests.
 - **PyTorch Ecosystem Landscape**: Application submitted to pytorch-fdn/ecosystem#80.
 - **Community posts**: Drafts for W&B Community and Lightning Ecosystem blog posts.
 - **README badges**: Lightning + Weights & Biases ecosystem badges.
 - **W&B Report script**: `scripts/create_wandb_report.py` for Fully Connected blog submission.
+
+### Documentation
+- **README rewrite**: honest, artifact-backed overview — verified quickstart, API summary, integrations, CLI, NeuralPrune, validation numbers tied to committed artifacts, and valid documentation links.
+- **Documentation index**: `docs/README.md` lists sources of truth and mandatory update rules; refreshed `docs/STRUCTURE.md`, `docs/PYTORCH_SUPPORT.md`, and `CONTRIBUTING.md`.
+- **Docs consistency test**: `tests/unit/test_docs_consistency.py` checks relative links, tracked-file links, version consistency (`pyproject.toml` / `__version__` / `CHANGELOG.md`), and the `[Unreleased]` section.
+- **Rule R131 synced**: documentation must be updated in the same pull request as the change; generated agent targets synced with kuro-rules (rules 128, 129, 131).
 
 ## [1.5.0] — 2026-07-08
 
