@@ -1,8 +1,12 @@
-name: Release Please
+# release-please — deployed by sync-rules.ps1 (kuro-rules fleet), DO NOT EDIT BY HAND
+# Cuts version bumps + CHANGELOG entries + tags + GitHub releases from
+# conventional commits. Complements tag-triggered build workflows.
+# Spec: VERSIONING.md (kuro-rules).
+name: release-please
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
 
 permissions:
   contents: write
