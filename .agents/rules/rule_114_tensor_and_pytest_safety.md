@@ -34,7 +34,7 @@ To keep CI and test logs clean and maintain the Zero-Warnings policy:
 WHEN modifying tensor activation monitoring:
   1. Does the function check torch.is_floating_point(t) before applying mathematical statistics?
   2. Does it use dtype-aware epsilon scaling to prevent underflow in FP16/BF16?
-  
+
 WHEN running tests:
   1. Does the test suite run with minimal deprecation warnings?
   2. Are all third-party warnings filtered in pyproject.toml?

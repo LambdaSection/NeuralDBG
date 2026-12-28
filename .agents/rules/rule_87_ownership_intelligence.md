@@ -27,12 +27,12 @@ git remote -v
 - **EXTERNAL**: Remotes containing `github.com/Demeter-Financial-Labs/` or other external orgs.
 - **CLARIFY**: If no remote or unknown org, ask the user.
 
-**Action**: 
+**Action**:
 - NEVER run `sync-rules.ps1` or similar broad sync tools on EXTERNAL repositories.
 - EXTERNAL repositories must be listed in a separate section in `Epingle_Projets.md`.
 
 ### 2. Deep Status & Description Inspection (MANDATORY)
-AI MUST read the first 100 lines of `README.md` for EVERY project entry. 
+AI MUST read the first 100 lines of `README.md` for EVERY project entry.
 **Anti-Hallucination Protocol**:
 - DO NOT assume a project's purpose from its name (e.g., `NeuroDose` is NOT for "network deployment", it is for "biohacking").
 - DO NOT declare a project ARCHIVED unless explicitly stated in the README or confirm with user.

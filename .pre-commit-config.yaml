@@ -62,8 +62,11 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: 'v4.5.0'
     hooks:
+      # Copies generees depuis kuro-rules (verbatim, ne pas reformater localement)
       - id: trailing-whitespace
+        exclude: ^\.agents/rules/
       - id: end-of-file-fixer
+        exclude: ^\.agents/rules/
       - id: check-yaml
       - id: check-json
       - id: check-added-large-files
