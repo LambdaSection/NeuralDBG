@@ -1,6 +1,6 @@
 {
-    "syncedAt":  "2026-12-06T23:12:44.0808077Z",
+    "syncedAt":  "2026-12-28T21:58:46.2274079Z",
     "generator":  "sync-rules.ps1",
-    "agentsSha256":  "54b24deda5f1bd08b84524480e2f281bfb4f2b9d0a0f7abfbe920e901cfced55",
-    "ruleCount":  65
+    "agentsSha256":  "c1723fd65fa289b56bcbc56430f64171fcea7602ac080f73c2a8f0d18e715fd0",
+    "ruleCount":  68
 }

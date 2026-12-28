@@ -9,14 +9,16 @@
 | 2.4.x | 3.12 | CI tested |
 | 2.5.x | 3.12 | CI tested |
 | 2.6.x | 3.12 | CI tested |
-| 2.x + `torch.compile` | 3.10+ | Supported; some integration tests skip if compile unavailable |
-| `nn.DataParallel` | 3.9+ | Supported (integration tests) |
+| 2.x + `torch.compile` | 3.11+ | Supported; some integration tests skip if compile unavailable |
+| `nn.DataParallel` | 3.11+ | Supported (integration tests) |
 
 ## Install
 
 ```bash
-pip install "neuraldbg>=1.3.1" "torch>=2.0"
+pip install neuraldbg
 ```
+
+`pyproject.toml` declares `torch>=2.0.0` and `psutil>=5.9.0`.
 
 ## CI Matrix
 
@@ -39,5 +41,5 @@ matrix:
 ## Known limits
 
 - PyTorch only (no JAX/TF).
-- `explain_failure()` quality is highest with optional `neuraldbg-engine`; core fallbacks cover common vanishing/exploding/data anomalies.
-- Windows: use UTF-8 terminal or `quickstart.py` (no emoji) for CP1252 consoles.
+- The causal engine is bundled in `neuraldbg.engine` under the MIT license. `explain_failure()` uses it by default and keeps fallbacks for common vanishing/exploding/data anomalies.
+- Windows: use a UTF-8 terminal or `quickstart.py` (no emoji) for CP1252 consoles.

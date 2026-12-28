@@ -20,8 +20,12 @@ pytest tests/unit -q
    pytest tests/unit --cov=neuraldbg --cov-fail-under=75 -q
    python -m bandit -r neuraldbg -ll
    ```
-4. Update `CHANGELOG.md` under `[Unreleased]`.
-5. Submit a pull request using the template in `.github/PR_TEMPLATES/default.md`.
+4. Update documentation in the same PR (mandatory, see [docs/README.md](docs/README.md) and Rule R131):
+   - `README.md` if the change is user-visible;
+   - `CHANGELOG.md` under `[Unreleased]`;
+   - the relevant page under `docs/`, and `docs/README.md` if a page is added or renamed.
+5. Run the documentation check: `pytest tests/unit/test_docs_consistency.py -q`.
+6. Submit a pull request using the template in `.github/PR_TEMPLATES/default.md`.
 
 ## Branch Naming
 
@@ -29,7 +33,7 @@ See `RULE 30` in `DEV_RULES.md`: `feat/`, `fix/`, `docs/`, `chore/` prefixes.
 
 ## Code Style
 
-- Python 3.9+ , typed (`mypy` optional)
+- Python 3.11+, typed (`mypy` optional)
 - `ruff` for linting, `black` compatible formatting
 - No `assert` in production paths (use explicit `raise`)
 - Windows/Linux compatible (no hardcoded `/tmp`, handle `cp1252`)
@@ -61,7 +65,7 @@ For security issues, see `SECURITY.md` — do not file public issues.
 
 ## PyTorch Compatibility
 
-Tested against PyTorch 2.0.1 → 2.11.0+ (see `.github/workflows/ci.yml` matrix). When adding hooks, verify:
+Tested against PyTorch 2.0.1 to 2.6.0 in CI (see `.github/workflows/ci.yml` matrix and [docs/PYTORCH_SUPPORT.md](docs/PYTORCH_SUPPORT.md)). When adding hooks, verify:
 
 - `register_full_backward_hook` vs `register_backward_hook` semantics
 - `torch.compile` compatibility (operate at module boundaries)
@@ -77,6 +81,6 @@ Releases follow SemVer (`CHANGELOG.md`). Cadence: monthly minor, patch as needed
 
 Issues labeled [`good first issue`](https://github.com/LambdaSection/NeuralDBG/labels/good%20first%20issue) are scoped for a first contribution: small surface, clear acceptance criteria, pointers to the exact files. Ask questions directly in the issue — no need to ask permission to start.
 
-## Questions?
+## Questions
 
 Open a discussion or contact `neuraldbg@lemniscate.ai`.
