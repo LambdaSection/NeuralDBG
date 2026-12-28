@@ -78,6 +78,7 @@ def test_public_docs_point_to_tracked_files_only(doc: str) -> None:
     tracked = _tracked_files()
     if tracked is None:
         pytest.skip("git is not available")
+        tracked = set()
     ignored = _ignored_files()
     path = REPO_ROOT / doc
     bad = []
