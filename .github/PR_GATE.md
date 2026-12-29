@@ -8,7 +8,7 @@
 
 ## GATE 0: NEURALSUITE PRODUCT FIX EXISTS (MANDATORY)
 
-```
+```text
 QUESTION: Does NeuralSuite already FIX this bug for the user BEFORE we open an upstream PR?
 ```
 
@@ -32,7 +32,7 @@ That builds portfolio credit but does NOT fix user pain — and wastes review cy
 
 ## GATE 1: FIX vs WORKAROUND
 
-```
+```text
 QUESTION: Does this PR FIX the bug or just DETECT/WARN about it?
 ```
 
@@ -54,7 +54,7 @@ QUESTION: Does this PR FIX the bug or just DETECT/WARN about it?
 
 ## GATE 2: UPSTREAM PR EXISTS
 
-```
+```text
 QUESTION: Is there an ACTUAL pull request open on the upstream repo?
 ```
 
@@ -70,7 +70,7 @@ QUESTION: Is there an ACTUAL pull request open on the upstream repo?
 
 ## GATE 3: REPRODUCTION IS HARDWARE-INDEPENDENT
 
-```
+```text
 QUESTION: Can a maintainer reproduce this bug on ANY machine?
 ```
 
@@ -87,7 +87,7 @@ QUESTION: Can a maintainer reproduce this bug on ANY machine?
 
 ## GATE 4: NEURALDBG IS CITED
 
-```
+```text
 QUESTION: Does the PR description or commit message mention NeuralDBG?
 ```
 
@@ -102,7 +102,7 @@ QUESTION: Does the PR description or commit message mention NeuralDBG?
 
 ## GATE 5: FOLLOW-UP PLAN EXISTS
 
-```
+```text
 QUESTION: What will you do if the PR gets NO review after 7 days?
 ```
 
@@ -121,7 +121,7 @@ QUESTION: What will you do if the PR gets NO review after 7 days?
 
 ## GATE 6: WORKAROUND WORD BAN (D2 compliance)
 
-```
+```text
 QUESTION: Does any file in this PR contain the word "workaround"?
 ```
 

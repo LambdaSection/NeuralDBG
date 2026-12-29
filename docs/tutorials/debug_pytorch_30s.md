@@ -8,7 +8,7 @@
 
 You're training a neural network. Everything looks fine, then suddenly:
 
-```
+```text
 Step 0: loss=0.6931
 Step 1: loss=0.6812
 Step 2: loss=nan          ← 💀
@@ -66,7 +66,7 @@ for h in hypotheses:
 ```
 
 **Output:**
-```
+```text
 → Gradient vanishing originated in layer 'Tanh_3' at step 2
   Confidence: 1.00
   Evidence: [('Tanh_3', 2)]
