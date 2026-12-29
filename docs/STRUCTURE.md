@@ -4,17 +4,26 @@ This page describes the tracked layout of the NeuralDBG repository. The document
 
 ## Top-level layout
 
+The repository root is kept minimal: only entry-point documents, build configuration, and tooling files live there.
+
 ```text
 NeuralDBG/
 ├── neuraldbg/              # Installable Python package (MIT)
 ├── tests/                  # Unit and integration tests
-├── examples/               # Runnable demos and bug reproductions
+├── examples/               # Runnable demos, quickstarts, example exports
+├── benchmarks/             # Validation, benchmark and fuzzing suites
+│   └── results/            # Committed benchmark/validation result artifacts
+├── research/               # Data generation, evolution, paper reproduction scripts
 ├── benchmark_public/       # Reproducible public causal benchmark
+├── data/                   # Tracked datasets, profiles and DVC pointers
+│   └── training/           # Training datasets (JSONL / JSON)
 ├── notebooks/              # Colab / Kaggle notebooks
 ├── docs/                   # Public documentation (see docs/README.md)
-├── scripts/                # Maintenance and release scripts
+├── scripts/                # Maintenance and CI helpers
+│   └── manual/             # Manual scratch/validation scripts
 ├── infrastructure/         # Bootstrap, validation and CI helper scripts
 ├── arxiv/                  # arXiv submission package notes and source
+├── dashboard/              # Early static dashboard preview (legacy)
 ├── .github/                # Workflows, templates and CODEOWNERS
 ├── CHANGELOG.md            # Release history ([Unreleased] updated per PR)
 ├── CONTRIBUTING.md         # Contribution workflow and documentation rules
@@ -25,7 +34,7 @@ NeuralDBG/
 └── Makefile                # Local onboarding and QA shortcuts
 ```
 
-Local-only directories such as `.venv/`, `artifacts/`, `outputs/`, `data/`, `mlruns/`, and `.private/` are gitignored and are not part of the public repository.
+Local-only directories such as `.venv/`, `artifacts/`, `outputs/`, `mlruns/`, `hf_space/`, and `.private/` are gitignored and are not part of the public repository. Regenerable local caches and temporary outputs should be deleted rather than kept.
 
 ## Package layout
 
@@ -57,6 +66,11 @@ neuraldbg/
 ```text
 docs/
 ├── README.md               # Documentation index and rules
+├── ONBOARDING.md           # Newcomer guide: LambdaSection, Enter Real AI, NeuralSuite
+├── STRUCTURE.md            # This page
+├── ecosystem.md            # NeuralSuite integration contract
+├── COMPATIBILITY_MATRIX.md # Cross-repo compatibility contract
+├── DEV_RULES.md            # Project development rules
 ├── tutorials/              # Step-by-step user guides
 ├── architecture/           # Logic graph and inference flow
 ├── blog/                   # Technical posts and real-bug post-mortems
@@ -68,6 +82,12 @@ docs/
 └── assets/                 # Documentation images and logos
 ```
 
-## Documentation maintenance
+## Layout rules
+
+- Root contains only entry-point documents, governance files, build configuration, and tooling dotfiles.
+- Executable validation and benchmark code lives in `benchmarks/`; its results live in `benchmarks/results/`.
+- Research and data-generation scripts live in `research/`; tracked datasets live in `data/`.
+- Runnable demos live in `examples/`; maintenance scripts live in `scripts/`.
+- The canonical agent rules are `.agents/rules/` (synced from kuro-rules); there is no duplicate local `rules/` directory.
 
 The layout above changes only when directories are added, renamed, or removed. Any such change updates this page, [docs/README.md](README.md), and `CHANGELOG.md` in the same pull request, as required by Rule R131.

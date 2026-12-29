@@ -61,7 +61,18 @@ def _ignored_files() -> set[str]:
     return {line.strip().replace("\\", "/") for line in result.stdout.splitlines()}
 
 
-@pytest.mark.parametrize("doc", ["README.md", "docs/README.md"])
+DOCS = [
+    "README.md",
+    "docs/README.md",
+    "docs/ONBOARDING.md",
+    "docs/STRUCTURE.md",
+    "docs/ecosystem.md",
+    "benchmarks/README.md",
+    "research/README.md",
+]
+
+
+@pytest.mark.parametrize("doc", DOCS)
 def test_relative_links_exist(doc: str) -> None:
     path = REPO_ROOT / doc
     assert path.exists(), f"{doc} is missing"
@@ -73,7 +84,7 @@ def test_relative_links_exist(doc: str) -> None:
     assert not missing, f"Broken relative links in {doc}: {missing}"
 
 
-@pytest.mark.parametrize("doc", ["README.md", "docs/README.md"])
+@pytest.mark.parametrize("doc", DOCS)
 def test_public_docs_point_to_tracked_files_only(doc: str) -> None:
     tracked = _tracked_files()
     if tracked is None:
@@ -88,7 +99,11 @@ def test_public_docs_point_to_tracked_files_only(doc: str) -> None:
             rel = resolved.relative_to(REPO_ROOT).as_posix()
         except ValueError:
             continue
-        if rel in ignored or rel not in tracked:
+        if resolved.is_dir():
+            is_tracked = any(t.startswith(rel.rstrip("/") + "/") for t in tracked)
+        else:
+            is_tracked = rel in tracked
+        if rel in ignored or not is_tracked:
             bad.append(link)
     assert not bad, f"{doc} links files that are not tracked: {bad}"
 

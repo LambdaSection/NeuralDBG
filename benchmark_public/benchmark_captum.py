@@ -7,12 +7,18 @@ These are DIFFERENT questions. This benchmark proves it.
 """
 
 import sys
-sys.path.insert(0, r"C:\Users\Utilisateur\Documents\NeuralDBG")
-import torch, torch.nn as nn
-from neuraldbg import NeuralDbg
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import time
 
+import torch
+import torch.nn as nn
+
+from neuraldbg import NeuralDbg
+
 torch.manual_seed(42)
+
 
 # ============================================================
 # Test scenario: Gradient explosion bug
@@ -21,12 +27,16 @@ class ExplodingModel(nn.Module):
     def __init__(self):
         super().__init__()
         self.layers = nn.Sequential(
-            nn.Linear(8, 32), nn.ReLU(),
-            nn.Linear(32, 16), nn.ReLU(),
+            nn.Linear(8, 32),
+            nn.ReLU(),
+            nn.Linear(32, 16),
+            nn.ReLU(),
             nn.Linear(16, 2),
         )
+
     def forward(self, x):
         return self.layers(x)
+
 
 model = ExplodingModel()
 x = torch.randn(4, 8) * 100  # huge inputs cause explosion
@@ -57,13 +67,26 @@ with NeuralDbg(model) as dbg:
     chains = dbg.explain_causal()
 t1 = time.time()
 
-anomalies = [e for e in events if e["event_type"] in ("data_anomaly", "gradient_health_transition", "optimizer_instability", "nan_detected", "silent_corruption")]
+anomalies = [
+    e
+    for e in events
+    if e["event_type"]
+    in (
+        "data_anomaly",
+        "gradient_health_transition",
+        "optimizer_instability",
+        "nan_detected",
+        "silent_corruption",
+    )
+]
 print(f"  Time: {t1-t0:.1f}s")
 print(f"  Events: {len(events)} total, {len(anomalies)} anomalies")
 print(f"  Root cause: {hypotheses[0].description[:100] if hypotheses else 'none'}")
 if chains:
     print(f"  Causal chain: {chains[0].root_cause} -> {chains[0].final_symptom}")
-    print(f"  Affected layers: {set(l.source_event.get('layer_name','?') for l in chains[0].links)}")
+    print(
+        f"  Affected layers: {set(l.source_event.get('layer_name','?') for l in chains[0].links)}"
+    )
 print(f"  Fix suggested: Reduce input scale or add gradient clipping")
 
 # ============================================================
@@ -111,13 +134,25 @@ print("\n[4] Capability Gap Analysis")
 print("-" * 40)
 
 capabilities = [
-    ("Detect training anomaly",             "YES - gradient health",         "NO - attribution only"),
-    ("Name the failing layer",              "YES - event layer_name",        "MANUAL - LayerConductance per layer"),
-    ("Trace root cause across time",        "YES - causal chains",           "NO - single forward pass"),
-    ("Compare healthy vs buggy state",      "YES - A/B baseline",            "NO - no state tracking"),
-    ("Suggest a fix",                       "YES - rules + AI agent",        "NO - no remediation engine"),
-    ("Monitor gradient health transitions", "YES - NORMAL->EXPLODING",       "NO - no gradient hooking"),
-    ("Automatic, no code changes",          "YES - with NeuralDbg(model)",   "MANUAL - add IG calls per layer"),
+    ("Detect training anomaly", "YES - gradient health", "NO - attribution only"),
+    (
+        "Name the failing layer",
+        "YES - event layer_name",
+        "MANUAL - LayerConductance per layer",
+    ),
+    ("Trace root cause across time", "YES - causal chains", "NO - single forward pass"),
+    ("Compare healthy vs buggy state", "YES - A/B baseline", "NO - no state tracking"),
+    ("Suggest a fix", "YES - rules + AI agent", "NO - no remediation engine"),
+    (
+        "Monitor gradient health transitions",
+        "YES - NORMAL->EXPLODING",
+        "NO - no gradient hooking",
+    ),
+    (
+        "Automatic, no code changes",
+        "YES - with NeuralDbg(model)",
+        "MANUAL - add IG calls per layer",
+    ),
 ]
 
 for cap, ndbg, capt in capabilities:
@@ -129,7 +164,8 @@ for cap, ndbg, capt in capabilities:
 print(f"\n{'='*70}")
 print("CONCLUSION")
 print(f"{'='*70}")
-print("""
+print(
+    """
 NeuralDBG and Captum solve DIFFERENT problems:
 
   Captum:     "Which input features influenced this prediction?"
@@ -144,4 +180,5 @@ They are complementary, not competing:
 
 NeuralDBG does what Captum CANNOT: automatic detection, causal chain tracing,
 A/B comparison (healthy vs buggy), and fix suggestion.
-""")
+"""
+)

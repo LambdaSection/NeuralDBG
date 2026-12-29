@@ -2,16 +2,26 @@
 
 This is the index of the public documentation. Each fact has one source of truth, and every changed page is updated in the same pull request as the code it describes.
 
+## Start here
+
+- **New to the project?** Read [ONBOARDING.md](ONBOARDING.md) for LambdaSection, Enter Real AI, and how the NeuralSuite projects fit together.
+- **Want to use NeuralDBG?** Follow the [README quickstart](../README.md) and the [30-second tutorial](tutorials/debug_pytorch_30s.md).
+- **Want to contribute?** Read [CONTRIBUTING.md](../CONTRIBUTING.md) and [docs/DEV_RULES.md](DEV_RULES.md).
+
 ## Documentation map
 
 | Document | What it covers | Update when |
 |---|---|---|
 | [README.md](../README.md) | Overview, install, quickstart, public API summary | Any user-visible change (API, install, integration, limitation) |
+| [ONBOARDING.md](ONBOARDING.md) | Newcomer guide: LambdaSection, Enter Real AI, NeuralSuite projects, repository tour | Projects, organization, or repository layout change |
 | [CHANGELOG.md](../CHANGELOG.md) | Release history and `[Unreleased]` changes | Every pull request |
 | [ROADMAP.md](../ROADMAP.md) | Public roadmap | Milestones or priorities change |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Development workflow, tests, documentation requirements | Workflow or tooling changes |
+| [DEV_RULES.md](DEV_RULES.md) | Project-specific development rules | Development policy changes |
 | [GOVERNANCE.md](../GOVERNANCE.md) | Maintainers and decision making | Governance changes |
 | [SECURITY.md](../SECURITY.md) | Supported versions and vulnerability reporting | Supported versions change |
+| [ecosystem.md](ecosystem.md) | NeuralSuite integration contract and component status | Component interfaces or status change |
+| [COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md) | Cross-repo compatibility tracking | Component versions or APIs change |
 | [Tutorial: debug PyTorch in 30 seconds](tutorials/debug_pytorch_30s.md) | Step-by-step debugging walkthrough | Detection or explanation output changes |
 | [PyTorch compatibility](PYTORCH_SUPPORT.md) | Tested PyTorch and Python versions | CI matrix or supported range changes |
 | [Architecture: logic graph](architecture/logic_graph.md) | Event and causal pipeline diagrams | Event extraction or causal flow changes |
@@ -22,6 +32,8 @@ This is the index of the public documentation. Each fact has one source of truth
 | [Blog and post-mortems](blog/README.md) | Long-form failure analyses | New post published |
 | [Blog policy](blog/REAL_BUGS.md) | Rules for real-bug post-mortems | Policy changes |
 | [Public benchmark](../benchmark_public/README.md) | Reproducible scoring methodology | Benchmark scenarios or scoring change |
+| [Benchmark and validation suites](../benchmarks/README.md) | Validation scripts and committed results | Suite, threshold, or result changes |
+| [Research scripts](../research/README.md) | Data generation, evolution and post-mortem reproduction scripts | Research workflow changes |
 | [Paper draft](paper_draft.md) | Research manuscript source | Claims, results, or related work change |
 | [LaTeX paper](paper.tex) | Compiled manuscript source | Same as the paper draft |
 | [arXiv packaging](../arxiv/README.md) | Submission package notes | Submission process changes |
@@ -47,4 +59,4 @@ Run the documentation consistency check before opening a pull request:
 pytest tests/unit/test_docs_consistency.py -q
 ```
 
-It verifies that relative links in `README.md` and this index exist, that the package version matches `pyproject.toml` and `CHANGELOG.md`, that `[Unreleased]` exists, and that public docs do not link ignored files.
+It verifies that relative links in the checked public docs exist, that the package version matches `pyproject.toml` and `CHANGELOG.md`, that `[Unreleased]` exists, and that public docs do not link ignored files.

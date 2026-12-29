@@ -1,7 +1,5 @@
 """Tests for pre-commit governance guard scripts."""
 
-from pathlib import Path
-
 
 def test_mojibake_guard_detects_broken_sequences(tmp_path):
     from scripts.check_mojibake import find_mojibake
@@ -24,11 +22,11 @@ def test_ai_rule_guard_requires_indexed_rule_files(tmp_path):
     rules_dir.mkdir()
     agents.write_text(
         "\n".join(
-                [
-                    "# AGENTS.md -- Kuro Rules Redirector",
-                    "## Rule Index",
-                    "- **rule_01_foundation**: RULE 1",
-                    "- **rule_101_tensor_and_pytest_safety**: RULE 101",
+            [
+                "# AGENTS.md -- Kuro Rules Redirector",
+                "## Rule Index",
+                "- **rule_01_foundation**: RULE 1",
+                "- **rule_101_tensor_and_pytest_safety**: RULE 101",
             ]
         ),
         encoding="utf-8",
@@ -57,3 +55,5 @@ def test_sensitive_file_guard_can_scan_tracked_files():
         assert is_protected(path), path
 
     assert not is_protected("neuraldbg/__init__.py")
+    assert not is_protected("research/evolve.py")
+    assert is_protected("research/private/notes.md")

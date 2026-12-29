@@ -140,14 +140,15 @@ neuraldbg run train.py --dry-run                      # show the injected code w
 Every number below is backed by a committed artifact or reproducible command. Historical and superseded claims live in [CHANGELOG.md](CHANGELOG.md).
 
 - **Public synthetic benchmark** — 5 scenarios scored on detection, localization, and step accuracy; the committed [benchmark_public/results.json](benchmark_public/results.json) reports 1.0 for all three metrics. Reproduce with `python -m benchmark_public.run` (see [benchmark_public/README.md](benchmark_public/README.md)).
-- **Combinatorial stress sweep** — the committed `--quick` sweep (50 configurations x 6 injected bugs = 300 runs) in [combinatorial_results.json](combinatorial_results.json) reports 286/300 detections (95.3%). Run `python validate_combinatorial.py --full` for the 200-configuration sweep.
-- **Black-swan runs** — [blackswan_results.json](blackswan_results.json) reports 104/108 (96.3%) and [blackswan_tier2_results.json](blackswan_tier2_results.json) reports 94.4%.
+- **Combinatorial stress sweep** — the committed `--quick` sweep (50 configurations x 6 injected bugs = 300 runs) in [benchmarks/results/combinatorial_results.json](benchmarks/results/combinatorial_results.json) reports 286/300 detections (95.3%). Run `python benchmarks/validate_combinatorial.py --full` for the 200-configuration sweep.
+- **Black-swan runs** — [benchmarks/results/blackswan_results.json](benchmarks/results/blackswan_results.json) reports 104/108 (96.3%) and [benchmarks/results/blackswan_tier2_results.json](benchmarks/results/blackswan_tier2_results.json) reports 94.4%.
 - **Real-bug post-mortems** — reproduced PyTorch and Hugging Face failures are documented in [docs/blog/README.md](docs/blog/README.md) and tracked in [docs/SOLUTIONS.md](docs/SOLUTIONS.md).
 
 ## Documentation
 
 The documentation index is [docs/README.md](docs/README.md). Start with:
 
+- [Newcomer guide: LambdaSection, Enter Real AI and NeuralSuite](docs/ONBOARDING.md)
 - [Tutorial: debug your PyTorch training in 30 seconds](docs/tutorials/debug_pytorch_30s.md)
 - [PyTorch compatibility](docs/PYTORCH_SUPPORT.md)
 - [Architecture and logic graph](docs/architecture/logic_graph.md)
@@ -156,6 +157,8 @@ The documentation index is [docs/README.md](docs/README.md). Start with:
 - [Black-swan architecture catalog](docs/black_swan_catalog.md)
 - [Blog and post-mortems](docs/blog/README.md)
 - [Public benchmark](benchmark_public/README.md)
+- [Benchmark and validation suites](benchmarks/README.md)
+- [Research scripts](research/README.md)
 - [Changelog](CHANGELOG.md)
 - [Public roadmap](ROADMAP.md)
 

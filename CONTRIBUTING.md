@@ -29,7 +29,7 @@ pytest tests/unit -q
 
 ## Branch Naming
 
-See `RULE 30` in `DEV_RULES.md`: `feat/`, `fix/`, `docs/`, `chore/` prefixes.
+See `RULE 30` in [docs/DEV_RULES.md](docs/DEV_RULES.md): `feat/`, `fix/`, `docs/`, `chore/` prefixes.
 
 ## Code Style
 
@@ -42,15 +42,15 @@ See `RULE 30` in `DEV_RULES.md`: `feat/`, `fix/`, `docs/`, `chore/` prefixes.
 
 - Unit tests: `tests/unit/` (required, coverage gate 75%)
 - Integration: `tests/` + root `validate_*.py` scripts
-- 4-stage validation pipeline (R108): `stress_test_suite.py` → `validate_combinatorial.py` → `validate_oos.py` → `benchmark_honest.py`
+- 4-stage validation pipeline (R108): `benchmarks/stress_test_suite.py` → `benchmarks/validate_combinatorial.py` → `benchmarks/validate_oos.py` → `benchmarks/benchmark_honest.py`
 
 Run the full pipeline:
 
 ```bash
-python stress_test_suite.py
-python validate_combinatorial.py --full
-python validate_oos.py
-python benchmark_honest.py
+python benchmarks/stress_test_suite.py
+python benchmarks/validate_combinatorial.py --full
+python benchmarks/validate_oos.py
+python benchmarks/benchmark_honest.py
 ```
 
 ## Reporting Issues

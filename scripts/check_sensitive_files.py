@@ -45,7 +45,11 @@ PROTECTED_PATTERNS = [
     "concept/*",
     "secrets/*",
     "prompts/*",
-    "research/*",
+    # Private research notes only; public research scripts are tracked.
+    "research/private/*",
+    "research/raw/*",
+    "research/interviews/*",
+    "research/contact-lists/*",
     "infrastructure_planning/*",
     "plans/*",
     "htmlcov/*",
