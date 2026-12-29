@@ -1,6 +1,6 @@
 # Daily X Posts — NeuralSuite
 
-## July 5, 2026 — v1.4.0 Milestone
+\## July 5, 2026 — v1.4.0 Milestone
 
 🧵 NeuralSuite v1.4.0 is LIVE. Here's what 48h of relentless iteration delivered:
 
@@ -18,4 +18,4 @@
 
 Next: GNN, MoE, Diffusion architectures. PRs awaiting PyTorch review. 🐠
 
-#AI #DeepLearning #PyTorch #MLOps #OpenSource
+\#AI #DeepLearning #PyTorch #MLOps #OpenSource

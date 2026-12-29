@@ -18,7 +18,7 @@
 5. Amélioration d'un hook existant (ex: composite hook après BUG-001)
 
 **Vérification** :
-```
+```text
 AVANT de documenter un bug:
   -> Qu'est-ce que NeuralDBG gagne ?
   -> Si rien: ne pas créer le bug tracker, retourner au code
@@ -28,7 +28,7 @@ AVANT de documenter un bug:
 
 ---
 
-## Règle D2 : Pas de workaround. Jamais.
+## Règle D2 : Pas de workaround — jamais
 
 **Problème** : On écrit "workaround" au lieu de "fix". Un workaround n'est pas une résolution.
 
@@ -39,7 +39,7 @@ AVANT de documenter un bug:
 - Le mot "workaround" est INTERDIT dans les livrables. Utiliser "fix" ou "resolution".
 
 **Vérification** :
-```
+```text
 grep -r "workaround" docs/ examples/ --include="*.md" --include="*.py"
 # Doit retourner 0 résultats
 ```

@@ -1,3 +1,5 @@
+# PyTorch Dev Discussions draft — NeuralDBG
+
 ## What it does
 
 Your model's loss spikes to NaN or vanishes to zero. Instead of adding print statements and Googling for 2 hours, NeuralDBG hooks into your training loop and tells you:
