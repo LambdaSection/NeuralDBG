@@ -2,12 +2,12 @@
 """Post a GitHub Discussion via gh CLI."""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
-import os
 
-BODY_FILE = sys.argv[1] if len(sys.argv) > 1 else "docs/discussion_body.md"
+BODY_FILE = sys.argv[1] if len(sys.argv) > 1 else "docs/posts/discussion_body.md"
 TITLE = "NeuralDBG v1.3.1 - Causal inference engine for PyTorch training failures"
 CATEGORY = "Show and tell"
 
@@ -30,7 +30,8 @@ repo_id = data["data"]["repository"]["id"]
 
 # Get category ID
 data = gh_graphql(
-    '{ repository(owner:"LambdaSection", name:"NeuralDBG") { discussionCategories(first:10) { nodes { id name } } } }'
+    '{ repository(owner:"LambdaSection", name:"NeuralDBG") '
+    "{ discussionCategories(first:10) { nodes { id name } } } }"
 )
 cats = data["data"]["repository"]["discussionCategories"]["nodes"]
 cat_id = next(c["id"] for c in cats if c["name"] == CATEGORY)
@@ -51,7 +52,10 @@ with tempfile.NamedTemporaryFile(
     json.dump(variables, f, ensure_ascii=False)
     var_file = f.name
 
-MUTATION = "mutation CreateDiscussion($input: CreateDiscussionInput!) { createDiscussion(input: $input) { discussion { url number } } }"
+MUTATION = (
+    "mutation CreateDiscussion($input: CreateDiscussionInput!) "
+    "{ createDiscussion(input: $input) { discussion { url number } } }"
+)
 
 try:
     r = subprocess.run(

@@ -2,7 +2,7 @@
 
 > Curated 2026-06-09. Status as of today: **4/10** bugs done (BUG-001..004).
 > Need **6 more** for M2 (10 real bugs). This document rates candidates against
-> the [bug-hunt charter](file:///c:/Users/Utilisateur/Documents/NeuralDBG/docs/bug_hunt_charter.md).
+> the [bug-hunt charter](bug_hunt_charter.md).
 >
 > **Already chased this session**: BUG-005 = [pytorch#173334](https://github.com/pytorch/pytorch/issues/173334) (LSTM batch pollution, BUG-005 created, comment drafted).
 
@@ -33,12 +33,12 @@
 ## How to chase a bug (workflow)
 
 1. Pick a number (#6 through #11 above)
-2. Create `docs/bugs/BUG-00N-<system>-<id>.md` following [BUG-005](file:///c:/Users/Utilisateur/Documents/NeuralDBG/docs/bugs/BUG-005-pytorch-173334.md) template
+2. Create `docs/bugs/BUG-00N-<system>-<id>.md` following [BUG-005](bugs/BUG-005-pytorch-173334.md) template
 3. Write `examples/repro_<system>_<id>.py` — self-contained, no large downloads
 4. (Optional but high-value) Write `tests/unit/test_<short-name>_detection.py` — CI-friendly injection-based test
 5. Write `docs/posts/<system>_<id>_comment.md` — draft upstream comment (CEO TODO: manual post)
 6. Commit per pattern: `feat(bug-00N): add <system>/<id> catalog + repro + comment`
-7. Add a row to the upstream PR tracker in [ROADMAP.md](file:///c:/Users/Utilisateur/Documents/NeuralDBG/ROADMAP.md)
+7. Add a row to the upstream PR tracker in [ROADMAP.md](../ROADMAP.md)
 
 ## Effort estimate per bug
 
@@ -53,4 +53,4 @@
 | **For 6 more bugs** | **~12–24h, 1.5–3 days** |
 
 Realistic timeline: ~1 bug per day for 6 days → M2 done by mid-June. Track
-in [PLAN.md](file:///c:/Users/Utilisateur/Documents/NeuralDBG/PLAN.md) (private).
+in the private PLAN.md (not linked from public docs).

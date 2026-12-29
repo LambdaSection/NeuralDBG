@@ -26,8 +26,8 @@ docker run --rm -v ${PWD}:/workdir texlive/texlive pdflatex paper.tex
 ## Files
 - `paper.tex` — LaTeX source (28 references, 10 sections, ~8 pages)
 - `paper_draft.md` — Markdown source (docs/paper_draft.md)
-- `benchmark_honest.py` — Reproducible benchmark script
-- `benchmark_honest.json` — Benchmark results
+- `benchmarks/benchmark_honest.py` — Reproducible benchmark script
+- `benchmarks/results/benchmark_honest.json` — Benchmark results
 
 ## Paper Stats
 - Title: "Causal Debugging of Deep Learning Training Failures"

@@ -2,7 +2,7 @@
 # Pre-commit hook — bloque les fichiers sensibles avant chaque commit
 # Install: cp .githooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 
-SENSITIVE_PATTERNS="decision-memo.md|LAUNCH_POSTS.md|SESSION_SUMMARY\.md|docs/launch_plan_|docs/hn_feedback_log|docs/community_post_template|docs/launch_postmortem|docs/cdp_protocol|docs/STRUCTURE_DOCS|docs/verification_report_|docs/tracking/|rules/COMPLIANCE_CHECKLIST"
+SENSITIVE_PATTERNS="decision-memo.md|LAUNCH_POSTS.md|SESSION_SUMMARY\.md|docs/launch_plan_|docs/hn_feedback_log|docs/community_post_template|docs/launch_postmortem|docs/cdp_protocol|docs/STRUCTURE_DOCS|docs/verification_report_|docs/tracking/"
 
 FILES=$(git diff --cached --name-only | grep -E "$SENSITIVE_PATTERNS")
 

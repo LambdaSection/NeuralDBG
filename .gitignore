@@ -13,8 +13,12 @@ ideas.md
 architecture_notes.md
 interview_collection_guide.md
 
-# Test cache files
+# Test and tool cache files
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.benchmarks/
 __pycache__/
 *.pyc
 *.pyo

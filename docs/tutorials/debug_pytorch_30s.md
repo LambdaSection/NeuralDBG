@@ -103,7 +103,7 @@ Most debugging tools show you **metrics over time** (loss curves, gradient histo
 
 Here's a 10-layer network with Tanh activations. After step 2, all weights are zeroed (simulating catastrophic weight corruption).
 
-![Vanishing Gradient Detection](../outputs/vanishing_gradient_demo.gif)
+![Vanishing Gradient Detection](../assets/vanishing_gradient_demo.gif)
 
 The heatmap shows:
 - **Green** = healthy gradients (norm > 1e-4)

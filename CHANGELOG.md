@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **README badges**: Lightning + Weights & Biases ecosystem badges.
 - **W&B Report script**: `scripts/create_wandb_report.py` for Fully Connected blog submission.
 
+### Changed
+- **Repository layout cleanup**: the root now keeps only entry-point documents, build configuration and tooling files. Validation/benchmark scripts moved to `benchmarks/` with results in `benchmarks/results/`; research scripts moved to `research/`; datasets moved to `data/training/`; demos and example exports moved to `examples/`; maintenance scripts moved to `scripts/`; community drafts moved to `docs/posts/`; `COMPATIBILITY_MATRIX.md` and `DEV_RULES.md` moved to `docs/`. Removed the stale duplicate `rules/` directory and `config/copilot-instructions.md`, and replaced hardcoded machine paths with repository-relative paths.
+- **Newcomer guide**: `docs/ONBOARDING.md` explains LambdaSection, Enter Real AI, the NeuralSuite projects and the repository tour; `docs/ecosystem.md` refreshed to the current bundled-engine architecture.
+
 ### Documentation
 - **README rewrite**: honest, artifact-backed overview — verified quickstart, API summary, integrations, CLI, NeuralPrune, validation numbers tied to committed artifacts, and valid documentation links.
 - **Documentation index**: `docs/README.md` lists sources of truth and mandatory update rules; refreshed `docs/STRUCTURE.md`, `docs/PYTORCH_SUPPORT.md`, and `CONTRIBUTING.md`.
@@ -88,7 +92,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.3.2] - 2026-06-09
 
 ### Added
-- **Multi-Repo Ecosystem cartography** (R105): NeuralDBG-Engine added as optional 4th component in [`docs/ecosystem.md`](docs/ecosystem.md); cross-repo SemVer tracking via new [`COMPATIBILITY_MATRIX.md`](COMPATIBILITY_MATRIX.md); "Écosystème (Multi-Repo)" section in `ROADMAP.md`.
+- **Multi-Repo Ecosystem cartography** (R105): NeuralDBG-Engine added as optional 4th component in [`docs/ecosystem.md`](docs/ecosystem.md); cross-repo SemVer tracking via new [`docs/COMPATIBILITY_MATRIX.md`](docs/COMPATIBILITY_MATRIX.md); "Écosystème (Multi-Repo)" section in `ROADMAP.md`.
 - **Composite-module hook support**: `dbg.register_composite_hook(module)` for `nn.MultiheadAttention` and other modules with no leaf submodules.
 - **Silent-loss and zero-leaf warnings**: detects loss=0 with non-zero gradients, and `register_full_backward_hook` no-op setups.
 - **MHA fully-masked-row remediation rule**: `apply_mha_mask_workaround()` in Neural-Agent, wired to NeuralDBG events.

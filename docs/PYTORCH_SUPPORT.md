@@ -42,4 +42,4 @@ matrix:
 
 - PyTorch only (no JAX/TF).
 - The causal engine is bundled in `neuraldbg.engine` under the MIT license. `explain_failure()` uses it by default and keeps fallbacks for common vanishing/exploding/data anomalies.
-- Windows: use a UTF-8 terminal or `quickstart.py` (no emoji) for CP1252 consoles.
+- Windows: use a UTF-8 terminal or `examples/quickstart.py` (no emoji) for CP1252 consoles.

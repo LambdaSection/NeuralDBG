@@ -27,12 +27,12 @@ jobs:
           pip install -e .
       - name: Run stress test suite
         run: |
-          python stress_test_suite.py 2>&1 | tee stress_output.txt
+          python benchmarks/stress_test_suite.py 2>&1 | tee benchmarks/results/stress_output.txt
       - name: Verify 15/15
         run: |
           python -c "
           import sys
-          with open('stress_output.txt') as f:
+          with open('benchmarks/results/stress_output.txt') as f:
               content = f.read()
           if 'ALL RESILIENCE TESTS PASSED' in content:
               print('PASS: 15/15 resilience tests')
@@ -45,7 +45,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: stress-results
-          path: stress_output.txt
+          path: benchmarks/results/stress_output.txt
 
   # Stage 3: Detection Combinatorial (COVERAGE)
   combinatorial:
@@ -66,12 +66,12 @@ jobs:
       - name: Run combinatorial benchmark (6 families incl. BlackSwan)
         id: benchmark
         run: |
-          python validate_combinatorial.py --quick 2>&1 | tee combinatorial_output.txt
+          python benchmarks/validate_combinatorial.py --quick 2>&1 | tee benchmarks/results/combinatorial_output.txt
       - name: Parse results
         run: |
           python -c "
           import json
-          with open('combinatorial_results.json') as f:
+          with open('benchmarks/results/combinatorial_results.json') as f:
               d = json.load(f)
           overall = d['overall_detection']
           detected, total = overall.split('/')
@@ -93,8 +93,8 @@ jobs:
         with:
           name: combinatorial-results
           path: |
-            combinatorial_results.json
-            combinatorial_output.txt
+            benchmarks/results/combinatorial_results.json
+            benchmarks/results/combinatorial_output.txt
 
   # Stage 5: Competitive Benchmark (SUPERIORITY)
   benchmark:
@@ -114,12 +114,12 @@ jobs:
           pip install -e .
       - name: Run competitive benchmark
         run: |
-          python benchmark_comparison.py 2>&1 | tee benchmark_output.txt
+          python benchmarks/benchmark_comparison.py 2>&1 | tee benchmarks/results/benchmark_output.txt
       - name: Verify superiority (≥50% better)
         run: |
           python -c "
           import json
-          with open('benchmark_comparison.json') as f:
+          with open('benchmarks/results/benchmark_comparison.json') as f:
               results = json.load(f)
           ndbg_detected = sum(1 for r in results if len(r['neuraldbg']['detected_types']) > 0)
           baseline_detected = sum(1 for r in results if r['baseline']['total_alerts'] > 0)
@@ -138,8 +138,8 @@ jobs:
         with:
           name: benchmark-results
           path: |
-            benchmark_comparison.json
-            benchmark_output.txt
+            benchmarks/results/benchmark_comparison.json
+            benchmarks/results/benchmark_output.txt
 
   # Pipeline gate: all stages must pass
   pipeline-gate:

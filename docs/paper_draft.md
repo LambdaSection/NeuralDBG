@@ -271,7 +271,7 @@ We compare NeuralDBG against two real baselines on six canonical failure scenari
 
 4. **Information asymmetry.** NeuralDBG detects 6 distinct event types (`data_anomaly`, `dead`, `exploding`, `optimizer_instability`, `saturated`, `vanishing`) per failure. Threshold monitoring emits 4 alert types total. The additional event types enable differential diagnosis: "vanishing + dead" suggests a different fix than "vanishing + saturated."
 
-5. **Reproducibility.** The benchmark script (`benchmark_honest.py`) is self-contained and runs in <30 seconds on CPU. Results are deterministic (seed 42). Full output: `benchmark_honest.json`.
+5. **Reproducibility.** The benchmark script (`benchmarks/benchmark_honest.py`) is self-contained and runs in <30 seconds on CPU. Results are deterministic (seed 42). Full output: `benchmarks/results/benchmark_honest.json`.
 
 ### 5.13 Out-of-Sample Validation — ResNet-18 on CIFAR-10
 

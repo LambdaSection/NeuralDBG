@@ -5,11 +5,11 @@ Usage:
     python scripts/pr_gate_check.py [--strict] [--non-interactive]
 
 Exit code 0 = all gates pass (or warnings only).
-MANDATORY per DEV_RULES.md rule D4 and .github/PR_GATE.md.
+MANDATORY per docs/DEV_RULES.md rule D4 and .github/PR_GATE.md.
 """
 
-import sys
 import subprocess
+import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -17,11 +17,16 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SKIP_FILES = {
     "scripts/pr_gate_check.py",
     ".github/PR_GATE.md",
-    "DEV_RULES.md",
+    "docs/DEV_RULES.md",
 }
 
-KW = {"capture_output": True, "text": True, "encoding": "utf-8",
-      "errors": "replace", "cwd": str(REPO_ROOT)}
+KW = {
+    "capture_output": True,
+    "text": True,
+    "encoding": "utf-8",
+    "errors": "replace",
+    "cwd": str(REPO_ROOT),
+}
 
 
 def _changed_py_files():
@@ -31,8 +36,9 @@ def _changed_py_files():
         ["git", "diff", "--name-only"],
     ):
         out = subprocess.run(args, **KW).stdout or ""
-        files = [f for f in out.splitlines()
-                 if f.endswith(".py") and f not in SKIP_FILES]
+        files = [
+            f for f in out.splitlines() if f.endswith(".py") and f not in SKIP_FILES
+        ]
         if files:
             return files
     return []
@@ -44,15 +50,11 @@ def _diff_for_ext(ext):
     """
     pattern = f"*.{ext}"
     # staged changes
-    out = subprocess.run(
-        ["git", "diff", "--cached", "--", pattern], **KW
-    ).stdout or ""
+    out = subprocess.run(["git", "diff", "--cached", "--", pattern], **KW).stdout or ""
     if out.strip():
         return out
     # working tree changes (unstaged)
-    out = subprocess.run(
-        ["git", "diff", "--", pattern], **KW
-    ).stdout or ""
+    out = subprocess.run(["git", "diff", "--", pattern], **KW).stdout or ""
     return out
 
 
@@ -137,11 +139,13 @@ def gate6():
     diff = _diff_for_ext("py")
     # Exclude lines that are part of this gate checker itself
     added = [
-        l for l in diff.splitlines()
-        if l.startswith("+") and not l.startswith("+++")
-        and "scripts/pr_gate_check.py" not in l
+        line
+        for line in diff.splitlines()
+        if line.startswith("+")
+        and not line.startswith("+++")
+        and "scripts/pr_gate_check.py" not in line
     ]
-    bad = [l for l in added if "workaround" in l.lower()]
+    bad = [line for line in added if "workaround" in line.lower()]
     if bad:
         print(f"  [FAIL] G6: {len(bad)} 'workaround' in Python diff:")
         for line in bad[:5]:

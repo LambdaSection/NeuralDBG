@@ -3,7 +3,11 @@
 # stricts (max-line-length=100 passe en argument du hook pre-commit).
 [flake8]
 per-file-ignores =
-    e2e_pipeline.py:E501,E402,E722,E731,F541,E231,F811
-    mcp_server.py:E501,E402
-    scrape_paper_archs.py:E501
+    examples/e2e_pipeline.py:E501,E402,E722,E731,F541,E231,F811
+    scripts/mcp_server.py:E501,E402
+    scripts/manual/*:E402,E501,F541,F403,F405,E231,F811
+    benchmarks/*:E201,E202,E225,E231,E402,E501,E722,E731,E741,F401,F403,F405,F541,F821,F841,W293
+    research/*:E201,E202,E225,E231,E402,E501,E722,E731,E741,F401,F403,F405,F541,F821,F841,W293
+    examples/*:E201,E202,E225,E231,E402,E501,E722,E731,E741,F401,F403,F405,F541,F821,F841,W293
+    benchmark_public/*:E201,E202,E225,E231,E402,E501,E722,E731,E741,F401,F403,F405,F541,F821,F841,W293
     neuraldbg/injector.py:E501

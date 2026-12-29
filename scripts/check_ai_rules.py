@@ -12,7 +12,7 @@ RULE_REF_RE = re.compile(r"- \*\*(rule_[^*]+)\*\*:")
 
 def validate_agents_rule_index(
     agents_path: Path = Path("AGENTS.md"),
-    rules_dir: Path = Path("rules"),
+    rules_dir: Path = Path(".agents/rules"),
 ) -> list[str]:
     errors: list[str] = []
     if not agents_path.exists():

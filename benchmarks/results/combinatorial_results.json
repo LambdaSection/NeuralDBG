@@ -1,0 +1,2366 @@
+{
+  "configs": 50,
+  "total_evaluations": 300,
+  "overall_detection": "286/300",
+  "elapsed_seconds": 131,
+  "by_family": {
+    "MLP": {
+      "configs": 10,
+      "detection": "60/60",
+      "errors": 0
+    },
+    "CNN": {
+      "configs": 8,
+      "detection": "46/48",
+      "errors": 0
+    },
+    "RNN": {
+      "configs": 8,
+      "detection": "36/48",
+      "errors": 0
+    },
+    "Transformer": {
+      "configs": 8,
+      "detection": "48/48",
+      "errors": 0
+    },
+    "Hybrid": {
+      "configs": 8,
+      "detection": "48/48",
+      "errors": 0
+    },
+    "BlackSwan": {
+      "configs": 8,
+      "detection": "48/48",
+      "errors": 0
+    }
+  },
+  "by_bug": {
+    "exploding": {
+      "detected": 50,
+      "total": 50
+    },
+    "vanishing": {
+      "detected": 50,
+      "total": 50
+    },
+    "zero_init": {
+      "detected": 43,
+      "total": 50
+    },
+    "nan_data": {
+      "detected": 45,
+      "total": 50
+    },
+    "dead_bias": {
+      "detected": 48,
+      "total": 50
+    },
+    "divergence": {
+      "detected": 50,
+      "total": 50
+    }
+  },
+  "results": [
+    {
+      "name": "MLP_d2_w16_relu_None_skipFalse",
+      "family": "MLP",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 4,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 18,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 10,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 5,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 7,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 14,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 16,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "MLP_d2_w16_relu_None_skipFalse",
+      "family": "MLP",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.1,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 23,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 18,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 6,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 9,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 16,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 21,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "MLP_d2_w16_relu_None_skipTrue",
+      "family": "MLP",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "None",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 14,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 5,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 7,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 13,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 19,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "MLP_d2_w16_relu_None_skipTrue",
+      "family": "MLP",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "None",
+      "skip": true,
+      "dropout": 0.1,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 20,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 18,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 7,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 10,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 17,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 26,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "MLP_d2_w16_relu_batchnorm_skipFalse",
+      "family": "MLP",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "batchnorm",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 22,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 18,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 11,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 9,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 17,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 18,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "MLP_d2_w16_relu_batchnorm_skipFalse",
+      "family": "MLP",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "batchnorm",
+      "skip": false,
+      "dropout": 0.1,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 20,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 30,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 11,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 19,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 20,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "MLP_d2_w16_relu_batchnorm_skipTrue",
+      "family": "MLP",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "batchnorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 16,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 17,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 11,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 9,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 19,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 21,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "MLP_d2_w16_relu_batchnorm_skipTrue",
+      "family": "MLP",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "batchnorm",
+      "skip": true,
+      "dropout": 0.1,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 14,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 27,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 11,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 25,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 21,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "CNN_d2_w16_k3_relu_None_skipFalse",
+      "family": "CNN",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 16,
+      "threshold": 19,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 45,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 57,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 22,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 22,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 40,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 65,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "CNN_d2_w16_k3_relu_None_skipTrue",
+      "family": "CNN",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "None",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 51,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 46,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 15,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 16,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 36,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 53,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "CNN_d2_w16_k3_relu_batchnorm_skipFalse",
+      "family": "CNN",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "batchnorm",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 4,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 32,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 61,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 25,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 17,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 38,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 45,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "CNN_d2_w16_k3_relu_batchnorm_skipTrue",
+      "family": "CNN",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "batchnorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 4,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 28,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 61,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 28,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 17,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 39,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 44,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "CNN_d2_w16_k3_gelu_None_skipFalse",
+      "family": "CNN",
+      "depth": 2,
+      "width": 16,
+      "activation": "gelu",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 30,
+      "threshold": 33,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 63,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 48,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 29,
+          "detected": false
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 29,
+          "detected": false
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 50,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 68,
+          "detected": true
+        }
+      ],
+      "detected": 4,
+      "total": 6
+    },
+    {
+      "name": "CNN_d2_w16_k3_gelu_None_skipTrue",
+      "family": "CNN",
+      "depth": 2,
+      "width": 16,
+      "activation": "gelu",
+      "norm": "None",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 51,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 43,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 18,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 16,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 36,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 55,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "CNN_d2_w16_k3_gelu_batchnorm_skipFalse",
+      "family": "CNN",
+      "depth": 2,
+      "width": 16,
+      "activation": "gelu",
+      "norm": "batchnorm",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 4,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 26,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 48,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 25,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 17,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 38,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 39,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "CNN_d2_w16_k3_gelu_batchnorm_skipTrue",
+      "family": "CNN",
+      "depth": 2,
+      "width": 16,
+      "activation": "gelu",
+      "norm": "batchnorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 4,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 29,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 67,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 25,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 17,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 38,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 40,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "RNN_lstm_d1_w32",
+      "family": "RNN",
+      "depth": 1,
+      "width": 32,
+      "activation": "tanh",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 5,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 10,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 3,
+          "detected": false
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 4,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 6,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 5,
+          "detected": true
+        }
+      ],
+      "detected": 5,
+      "total": 6
+    },
+    {
+      "name": "RNN_lstm_d1_w32_bi",
+      "family": "RNN",
+      "depth": 1,
+      "width": 32,
+      "activation": "tanh",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 40,
+      "threshold": 42,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 47,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 51,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 19,
+          "detected": false
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 20,
+          "detected": false
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 22,
+          "detected": false
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 45,
+          "detected": true
+        }
+      ],
+      "detected": 3,
+      "total": 6
+    },
+    {
+      "name": "RNN_gru_d1_w32",
+      "family": "RNN",
+      "depth": 1,
+      "width": 32,
+      "activation": "tanh",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 2,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 7,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 10,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 3,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 4,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 35,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 15,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "RNN_gru_d1_w32_bi",
+      "family": "RNN",
+      "depth": 1,
+      "width": 32,
+      "activation": "tanh",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 24,
+      "threshold": 26,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 33,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 34,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 11,
+          "detected": false
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 13,
+          "detected": false
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 65,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 35,
+          "detected": true
+        }
+      ],
+      "detected": 4,
+      "total": 6
+    },
+    {
+      "name": "RNN_lstm_d1_w64",
+      "family": "RNN",
+      "depth": 1,
+      "width": 64,
+      "activation": "tanh",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 5,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 11,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 3,
+          "detected": false
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 5,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 7,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 5,
+          "detected": true
+        }
+      ],
+      "detected": 5,
+      "total": 6
+    },
+    {
+      "name": "RNN_lstm_d1_w64_bi",
+      "family": "RNN",
+      "depth": 1,
+      "width": 64,
+      "activation": "tanh",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 41,
+      "threshold": 43,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 45,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 51,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 18,
+          "detected": false
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 20,
+          "detected": false
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 22,
+          "detected": false
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 45,
+          "detected": true
+        }
+      ],
+      "detected": 3,
+      "total": 6
+    },
+    {
+      "name": "RNN_gru_d1_w64",
+      "family": "RNN",
+      "depth": 1,
+      "width": 64,
+      "activation": "tanh",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 2,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 9,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 10,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 4,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 4,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 35,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 10,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "RNN_gru_d1_w64_bi",
+      "family": "RNN",
+      "depth": 1,
+      "width": 64,
+      "activation": "tanh",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 24,
+      "threshold": 26,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 31,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 34,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 12,
+          "detected": false
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 13,
+          "detected": false
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 64,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 33,
+          "detected": true
+        }
+      ],
+      "detected": 4,
+      "total": 6
+    },
+    {
+      "name": "TF_d1_dm32_h2_relu",
+      "family": "Transformer",
+      "depth": 1,
+      "width": 32,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 27,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 29,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 29,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 28,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "TF_d1_dm32_h2_relu",
+      "family": "Transformer",
+      "depth": 1,
+      "width": 32,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.1,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 28,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 33,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 16,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 24,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 29,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "TF_d1_dm32_h2_gelu",
+      "family": "Transformer",
+      "depth": 1,
+      "width": 32,
+      "activation": "gelu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 23,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 27,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 13,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 33,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 25,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "TF_d1_dm32_h2_gelu",
+      "family": "Transformer",
+      "depth": 1,
+      "width": 32,
+      "activation": "gelu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.1,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 23,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 44,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 15,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 22,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 37,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "TF_d1_dm32_h4_relu",
+      "family": "Transformer",
+      "depth": 1,
+      "width": 32,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 28,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 29,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 18,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 24,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 42,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "TF_d1_dm32_h4_relu",
+      "family": "Transformer",
+      "depth": 1,
+      "width": 32,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.1,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 27,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 30,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 11,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 21,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 28,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "TF_d1_dm32_h4_gelu",
+      "family": "Transformer",
+      "depth": 1,
+      "width": 32,
+      "activation": "gelu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 19,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 47,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 11,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 24,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 38,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "TF_d1_dm32_h4_gelu",
+      "family": "Transformer",
+      "depth": 1,
+      "width": 32,
+      "activation": "gelu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.1,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 25,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 34,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 11,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 24,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 32,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "Hybrid_cnn+mlp_w32_relu",
+      "family": "Hybrid",
+      "depth": 5,
+      "width": 32,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 39,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 31,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 14,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 13,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 39,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 49,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "Hybrid_cnn+mlp_w32_gelu",
+      "family": "Hybrid",
+      "depth": 5,
+      "width": 32,
+      "activation": "gelu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 2,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 50,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 33,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 20,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 13,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 34,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 45,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "Hybrid_cnn+mlp_w64_relu",
+      "family": "Hybrid",
+      "depth": 5,
+      "width": 64,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 2,
+      "threshold": 4,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 35,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 45,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 16,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 14,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 33,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 45,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "Hybrid_cnn+mlp_w64_gelu",
+      "family": "Hybrid",
+      "depth": 5,
+      "width": 64,
+      "activation": "gelu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 47,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 45,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 18,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 14,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 34,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 43,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "Hybrid_cnn+mlp_w128_relu",
+      "family": "Hybrid",
+      "depth": 5,
+      "width": 128,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 40,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 45,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 20,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 14,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 38,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 54,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "Hybrid_cnn+mlp_w128_gelu",
+      "family": "Hybrid",
+      "depth": 5,
+      "width": 128,
+      "activation": "gelu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 47,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 49,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 20,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 14,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 36,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 47,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "Hybrid_attn+mlp_w32_relu",
+      "family": "Hybrid",
+      "depth": 5,
+      "width": 32,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 4,
+      "threshold": 6,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 45,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 39,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 16,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 16,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 33,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 39,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "Hybrid_attn+mlp_w32_gelu",
+      "family": "Hybrid",
+      "depth": 5,
+      "width": 32,
+      "activation": "gelu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 39,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 45,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 17,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 15,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 31,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 37,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "BS_GNN_d2_w32",
+      "family": "BlackSwan",
+      "depth": 2,
+      "width": 32,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 20,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 16,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 6,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 8,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 14,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 20,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "BS_GNN_d3_w32",
+      "family": "BlackSwan",
+      "depth": 3,
+      "width": 32,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 29,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 24,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 9,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 9,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 17,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 29,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "BS_GNN_d2_w64",
+      "family": "BlackSwan",
+      "depth": 2,
+      "width": 64,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 20,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 16,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 6,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 7,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 23,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 21,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "BS_GNN_d3_w64",
+      "family": "BlackSwan",
+      "depth": 3,
+      "width": 64,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 4,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 35,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 27,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 8,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 10,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 15,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 26,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "BS_GNN_d2_w128",
+      "family": "BlackSwan",
+      "depth": 2,
+      "width": 128,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 4,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 20,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 17,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 6,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 8,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 20,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "BS_GNN_d3_w128",
+      "family": "BlackSwan",
+      "depth": 3,
+      "width": 128,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 4,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 30,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 27,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 8,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 10,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 15,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 27,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "BS_MoE_d2_w32",
+      "family": "BlackSwan",
+      "depth": 2,
+      "width": 32,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 38,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 50,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 14,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 14,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 33,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 39,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "BS_MoE_d3_w32",
+      "family": "BlackSwan",
+      "depth": 3,
+      "width": 32,
+      "activation": "relu",
+      "norm": "layernorm",
+      "skip": true,
+      "dropout": 0.0,
+      "baseline": 2,
+      "threshold": 5,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 55,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 62,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 22,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 19,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 39,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 60,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "MLP_d2_w16_relu_None_skipFalse",
+      "family": "MLP",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.0,
+      "baseline": 1,
+      "threshold": 4,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 13,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 12,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 5,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 7,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 15,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 19,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    },
+    {
+      "name": "MLP_d2_w16_relu_None_skipFalse",
+      "family": "MLP",
+      "depth": 2,
+      "width": 16,
+      "activation": "relu",
+      "norm": "None",
+      "skip": false,
+      "dropout": 0.1,
+      "baseline": 0,
+      "threshold": 3,
+      "results": [
+        {
+          "bug": "exploding",
+          "anomalies": 16,
+          "detected": true
+        },
+        {
+          "bug": "vanishing",
+          "anomalies": 17,
+          "detected": true
+        },
+        {
+          "bug": "zero_init",
+          "anomalies": 9,
+          "detected": true
+        },
+        {
+          "bug": "nan_data",
+          "anomalies": 10,
+          "detected": true
+        },
+        {
+          "bug": "dead_bias",
+          "anomalies": 15,
+          "detected": true
+        },
+        {
+          "bug": "divergence",
+          "anomalies": 22,
+          "detected": true
+        }
+      ],
+      "detected": 6,
+      "total": 6
+    }
+  ]
+}

@@ -57,6 +57,8 @@ repos:
       - id: mypy
         additional_dependencies: [types-PyYAML]
         args: ['--ignore-missing-imports']
+        # Scripts legacy de benchmark/recherche/exemples : non types, hors coeur package
+        exclude: ^(benchmarks/|research/|examples/|benchmark_public/|scripts/manual/|scripts/mcp_server\.py)
 
   # General checks
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -82,7 +84,9 @@ repos:
     rev: 'v1.4.0'
     hooks:
       - id: detect-secrets
-        exclude: ^\.kuro/rules-manifest\.json$
+        # Manifest de regles (SHA256 de controle) et resultats de benchmark
+        # generes (noms d'architectures) : faux positifs d'entropie.
+        exclude: ^(\.kuro/rules-manifest\.json|benchmarks/results/.*\.json)$
 
 # CI configuration
 ci:

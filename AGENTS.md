@@ -43,6 +43,7 @@ To read a rule, use your 'view_file' tool on the corresponding file in the maste
 - **rule_128_marketing_day**: RULE 128: Marketing Day — Un Projet, Une Preuve, Une Publication
 - **rule_129_security_gate**: RULE 129: Security Gate — Revue Sécurité Avant Lancement
 - **rule_131_docs_progressive**: RULE 131: Documentation propre à mise à jour progressive — MANDATORY
+- **rule_132_repo_cleanup**: RULE 132: Nettoyage de dépôt — protocole structuré obligatoire — MANDATORY
 - **rule_14_validation_and_failure**: RULE 14.5: 5-Risk Failure Mode Table - Full Detail
 - **rule_20_21_22_23_24_25_26_27_29_31_32_33_34_35_37_40**: LINEAR, TEAM & PROJECT MANAGEMENT RULES - Full Detail
 - **rule_28_linear_review**: RULE 28: Linear Automation and DevOps Review - Full Detail

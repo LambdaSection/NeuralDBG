@@ -1,144 +1,123 @@
 # NeuralSuite — Integration Contract
 
-> MID: ECO-001
 > Owner: LambdaSection
 > Status: ACTIVE
-> Last updated: 2026-06-09
+> Scope: public components of the NeuralSuite training-failure toolkit
+> Newcomer overview: [docs/ONBOARDING.md](ONBOARDING.md)
 
 ## Vision
 
-**NeuralSuite** is the unified brand for the toolkit that diagnoses and fixes deep learning training failures.
+**NeuralSuite** is the umbrella brand for the toolkit that diagnoses, explains, and remediates deep-learning training failures. NeuralDBG is the open-source entry point.
 
 ```text
-┌─────────────────┐    events JSON    ┌─────────────────┐
-│   NeuralDBG     │ ────────────────▶ │   Aquarium      │
-│ (diagnostic)    │                   │ (visualizer)    │
-└────────┬────────┘                   └─────────────────┘
-         │ explain_failure()
-         │ CausalHypothesis
-         ▼
-┌─────────────────┐
-│  Neural-Agent   │  (auto-corrector)
-└─────────────────┘
-         │ remediation rules
-         ▼
-   training loop patched
++------------------+    events / JSON    +------------------+
+|    NeuralDBG     | ------------------> |     Aquarium     |
+|   (diagnostic)   |                     |  (visualizer)    |
++--------+---------+                     +------------------+
+         | explain_failure()
+         | CausalHypothesis
+         v
++------------------+
+|   Neural-Agent   |   (auto-remediation, closed beta)
++------------------+
 
-         ▲ optional upgrade
-┌─────────────────┐
-│ neuraldbg-engine│  (advanced causal inference, proprietary)
-└─────────────────┘
++------------------+
+|   NeuralPrune    |   (redundancy diagnostic, bundled in neuraldbg.prune)
++------------------+
+
++------------------+
+| neuraldbg.engine |   (causal engine, bundled in the MIT package)
++------------------+
 ```
 
-## The Components
+## Components
 
 ### 1. NeuralDBG — Diagnostic Engine
-- **Package**: `neuraldbg` (PyPI)
-- **Role**: Instrument PyTorch training, capture semantic events, produce causal hypotheses + JSON export
-- **Output**: `dbg.explain_failure()` -> list[CausalHypothesis], `dbg.export_json()` -> events.json
-- **Status**: v1.3.1 published, v1.3.2 in dev
-- **Works without**: `neural-agent`, `neuraldbg-engine` (core fallbacks cover common cases)
 
-### 2. Neural-Agent — Auto-Corrector
-- **Package**: `neural-agent` (PyPI)
-- **Role**: Consume NeuralDBG hypotheses, apply remediation rules, patch training scripts
-- **Input**: `dbg.explain_failure()` (Python objects, in-process)
-- **Output**: `remediation_applied` event + patched optimizer/model state
-- **Status**: Pipeline built (87 tests), model not yet trained
-- **Distribution**: Closed beta (not on public PyPI yet)
+- **Package**: `neuraldbg` (PyPI, MIT)
+- **Role**: instrument PyTorch training, capture semantic events, produce causal chains and ranked hypotheses, export JSON for Aquarium
+- **Public API**: `dbg.explain_failure()`, `dbg.explain_causal()`, `dbg.get_causal_hypotheses()`, `dbg.export_aquarium_package()`, `dbg.export_mermaid_causal_graph()`
+- **Works standalone**: yes; the causal engine is bundled in `neuraldbg/engine/`
+
+### 2. Neural-Agent — Auto-Remediation
+
+- **Repository**: `LambdaSection/Neural-Agent` (closed beta, not on public PyPI)
+- **Role**: consume NeuralDBG hypotheses or an Aquarium JSON package and apply remediation rules to a training setup
+- **Interface**: in-process Python hypotheses or exported JSON package
 
 ### 3. Aquarium — Visualizer
-- **Package**: Desktop app (Tauri)
-- **Role**: Consume NeuralDBG JSON exports, render interactive causal trees
-- **Input**: `events.json` (stable, versioned schema)
-- **Status**: Export validated, MVP delivered, dormant
 
-### 4. neuraldbg-engine — Advanced Causal Inference (optional)
-- **Package**: `neuraldbg-engine` (GitHub Packages, private registry)
-- **Role**: Pluggable upgrade for NeuralDBG. Adds advanced heuristics: data anomaly detection, optimizer instability, cross-architecture coupling logic. Powers the closed-beta diagnostics.
-- **Interface**: Same `dbg.explain_failure()` API — no user code change required
-- **Status**: v1.0.0 packaged, distributed via private registry
-- **Discovery**: NeuralDBG uses it opportunistically (`importlib` conditional import). Core fallbacks cover the open-source path.
+- **Repository**: `LambdaSection/Aquarium` (private beta desktop app)
+- **Public artifact**: [docs/aquarium.html](aquarium.html), a zero-dependency HTML viewer that loads NeuralDBG exports
+- **Input**: `events` / `hypotheses` JSON written by `export_aquarium_package()`
 
-## Inter-Component Contracts
+### 4. neuraldbg.engine — Bundled Causal Engine
 
-### NeuralDBG -> Neural-Agent (in-process, Python)
+- **Location**: `neuraldbg/engine/` in this repository (MIT)
+- **Role**: activation statistics, gradient health transitions, data anomaly detection, coupling detection, hypothesis ranking, exports
+- **Interface**: used by `NeuralDbg` automatically; no separate package or license is required
+
+### 5. NeuralPrune — Redundancy Diagnostic
+
+- **Location**: `neuraldbg/prune.py` (`neuraldbg.prune.NeuralPrune`)
+- **Role**: non-destructive diagnostic for dead neurons, dead MoE experts, low-rank or static weights, and quantization opportunities
+
+### 6. Optional Integrations
+
+- **Weights & Biases**: `neuraldbg.integrations.wandb.NeuralDBGCallback`
+- **PyTorch Lightning**: `neuraldbg.integrations.lightning.NeuralDBGLightningCallback`
+- **AirLLM**: `neuraldbg.integrations.airllm.AirLLMObserver`
+
+## Inter-component contracts
+
+### NeuralDBG to Neural-Agent (in-process, Python)
+
 ```python
 from neuraldbg import NeuralDbg
-from neuralagent import RemediationRunner
 
 with NeuralDbg(model) as dbg:
-    runner = RemediationRunner(dbg)
-    runner.register_default_rules()
     for step in range(N):
         loss = train_step(x, y)
         loss.backward()
         dbg.record_loss(loss.item())
+        optimizer.step()
+        dbg.step_iteration()
+
+hypotheses = dbg.get_causal_hypotheses()
 ```
 
-### NeuralDBG -> Aquarium (out-of-process, JSON)
-```bash
-python train.py  # with NeuralDbg wrapper
-dbg.export_aquarium_package("aquarium_exports/events.json")
-# Open Aquarium → Causal Diagnostics → select package → Run Neural-Agent Fix
-```
+Neural-Agent consumes the hypothesis objects (description, confidence, causal chain) through its remediation runner.
 
-### NeuralDBG -> Neural-Agent -> Aquarium (full pipeline)
-```bash
-# CLI
-neuralagent remediate-package aquarium_exports/events.json
+### NeuralDBG to Aquarium (out-of-process, JSON)
 
-# Or in Aquarium UI: load package → "Run Neural-Agent Fix"
-# Optional: set model path for LLM-enhanced diagnosis
-```
-
-Environment: `AQUARIUM_EXPORTS_DIR` or `NEURALDBG_EXPORTS_DIR` for custom export location.
-
-### NeuralDBG <-> neuraldbg-engine (optional, in-process)
 ```python
-# NeuralDBG auto-detects neuraldbg-engine if installed.
-# When present: richer hypotheses (coupling, transitions, optimizer instability).
-# When absent:  fallbacks return [] (no crash) — see cdp_protocol_definition.md.
+dbg.export_aquarium_package("examples/aquarium_exports/events.json")
 ```
 
-### Dependency Direction
-`neural-agent` depends on `neuraldbg`. `neuraldbg-engine` is loaded optionally by `neuraldbg`. Neither is required for the others to work.
+Open [docs/aquarium.html](aquarium.html) and load the exported JSON file. Example exports live in `examples/aquarium_exports/`.
 
-## Branding Rules
+### NeuralDBG to Neural-Agent to Aquarium (full pipeline)
 
-- Public-facing: always say "NeuralSuite" as the umbrella brand
-- Package names stay: `neuraldbg`, `neural-agent`, `aquarium` (no rename)
-- README titles: "NeuralSuite" with subtitle explaining the component
-- Social posts: "#NeuralSuite" hashtag, mention components individually when needed
-- PyPI descriptions: "Part of the NeuralSuite ecosystem"
+```bash
+# Export from NeuralDBG, then hand the package to Neural-Agent
+neuralagent remediate-package examples/aquarium_exports/events.json
+```
 
-## Roadmap Integration
+## Dependency direction
 
-| Milestone | NeuralDBG | Neural-Agent | Aquarium |
-|-----------|-----------|--------------|----------|
-| M1 (June) | v1.3.2 tag, benchmark | MHA rule wired | Reads BUG-001 JSON |
-| M2 (July) | 5+ scenarios benchmark | Published PyPI, 10 rules | Dashboard bugs catalog |
-| M3 (August) | 20+ bugs catalog | 25 rules, autonomous | Visual bug catalog |
+- `neuraldbg` has no runtime dependency on `neural-agent` or Aquarium.
+- `neural-agent` depends on `neuraldbg` when used in-process.
+- Aquarium consumes only the exported JSON schema.
+- The bundled engine and NeuralPrune ship inside `neuraldbg`; nothing else is required.
 
-## PyTorch Ecosystem #80 — Re-submission Criteria Tracker (2026-08-21)
+## Branding rules
 
-Review by @hogepodge 2026-08-20: "too early for inclusion". All governance criteria now resolved:
+- Public-facing umbrella brand: **NeuralSuite**.
+- Component names stay standalone: **NeuralDBG**, **Neural-Agent**, **Aquarium**, **NeuralPrune**.
+- Package names stay `neuraldbg` and `neural-agent`.
 
-| Criterion | Status | Evidence |
-|---|---|---|
-| Working CI | ✅ Pass | run 32474998638 green, coverage 76.9% strict, bandit clean, pytorch 2.0→2.6 matrix |
-| GOVERNANCE.md | ✅ | 1 active maintainer + P3niel emeritus, 2nd position open |
-| CONTRIBUTING.md | ✅ | workflow + release process |
-| CODEOWNERS | ✅ | @Lemniscate-world (solo, honest) |
-| CODE_OF_CONDUCT.md | ✅ | Contributor Covenant v2.1 |
-| README release cadence | ✅ | Release Methodology section |
-| Documentation (Aquarium) | ✅ | issue body edited — public artifact docs/aquarium.html; private IDE repo out of scope |
-| Functional Testing | ✅ | CI green confirms tests pass |
-| Ongoing Maintenance | ⚠️ | single maintainer, bus-factor risk — 2nd maintainer actively sought |
+## Governance
 
-**Remaining community metrics (time-gated, not actionable directly):**
-- Stars ≥200 : 24 → plan arXiv Dec 2026 + W&B/Lightning posts Jan 2027
-- Contributors ≥5 in 90d : recruiting via HF Spaces demo
-- Core Maintainers ≥2 : P3niel emeritus Oct 2026 — 2nd maintainer position open, blocks re-submission
-
-**Re-engagement trigger**: stars ≥100 OR 5 contributors active → comment on #80 requesting re-review.
+- Repository governance: [GOVERNANCE.md](../GOVERNANCE.md)
+- Cross-repo compatibility contract: [docs/COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md)
+- Release history: [CHANGELOG.md](../CHANGELOG.md)

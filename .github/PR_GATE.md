@@ -1,7 +1,7 @@
 # 🚪 PR_GATE.md — Mandatory Gate Before ANY Upstream PR
 
 > **READ THIS BEFORE CREATING ANY UPSTREAM PR.**
-> This gate is MANDATORY per DEV_RULES.md rule D4.
+> This gate is MANDATORY per docs/DEV_RULES.md rule D4.
 > If you skip it, you WILL repeat the mistakes of PR #186631 and BUG-001.
 
 ---
