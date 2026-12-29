@@ -16,7 +16,7 @@ When training fails with NaN loss, you check: learning rate? gradient norms? dat
 
 NeuralDBG answers WHY by tracing the causal chain:
 
-```
+```text
 data_anomaly[distribution_shift] → gradient[exploding] → optimizer_instability[diverging]
 ```
 

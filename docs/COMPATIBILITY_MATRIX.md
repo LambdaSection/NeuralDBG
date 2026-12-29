@@ -58,12 +58,12 @@
 
 ## Required Upgrade Paths
 
-### If `neuraldbg` moves to 2.0.0 (breaking):
+### If `neuraldbg` moves to 2.0.0 (breaking)
 - `neural-agent` must move to 0.2.0 (consume new API)
 - `aquarium` must move to 0.2.0 (read new JSON schema)
 - `neuraldbg-engine` must be re-validated against new core (compatibility patch if needed)
 
-### If `events.json` schema moves to v2:
+### If `events.json` schema moves to v2
 - `neuraldbg` must write v2
 - `aquarium` must read v2 (with v1 → v2 migration helper)
 

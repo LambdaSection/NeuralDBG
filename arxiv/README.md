@@ -2,11 +2,11 @@
 
 ## Quick Submit (Overleaf — Recommended)
 
-1. Go to https://www.overleaf.com (free account)
+1. Go to <https://www.overleaf.com> (free account)
 2. Create a new blank project
 3. Upload `paper.tex` as the main file
 4. Click "Recompile" → downloads PDF automatically
-5. Go to https://arxiv.org/submit
+5. Go to <https://arxiv.org/submit>
 6. Upload the PDF + source (.tex)
 
 ## Local Compilation (Windows)

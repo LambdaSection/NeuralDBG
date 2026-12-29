@@ -4,7 +4,12 @@ This page is the short version for someone who just arrived: who publishes Neura
 
 ## LambdaSection in one paragraph
 
-**LambdaSection** is the GitHub organization (`https://github.com/LambdaSection`) that publishes the open-source projects of the lambda-Section studio. The studio runs a portfolio organized in thematic sections (AI, quantitative research, biohacking, fintech, blockchain, physics, audio/art, CAD, and more). Public projects live under `LambdaSection` or `Lemniscate-world`; the portfolio dashboard is at `https://lemniscate-world.github.io/Lemniscate-world/`.
+**LambdaSection** is the GitHub organization (`https://github.com/LambdaSection`)
+that publishes the open-source projects of the lambda-Section studio. The studio
+runs a portfolio organized in thematic sections (AI, quantitative research,
+biohacking, fintech, blockchain, physics, audio/art, CAD, and more). Public projects
+live under `LambdaSection` or `Lemniscate-world`; the portfolio dashboard is at
+`https://lemniscate-world.github.io/Lemniscate-world/`.
 
 ## What "Enter Real AI" means
 
